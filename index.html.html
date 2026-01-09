@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora de Custos</title>
+</head>
+
+<body>
+
+<h2>Calculadora de Custos para MEI</h2>
+
+<label>Gastos mensais (R$)</label><br>
+<input type="number" id="gastos"><br><br>
+
+<label>Horas por dia</label><br>
+<input type="number" id="horasDia"><br><br>
+
+<label>Dias por mês</label><br>
+<input type="number" id="diasMes"><br><br>
+
+<label>Lucro desejado (R$)</label><br>
+<input type="number" id="lucro"><br><br>
+
+<button onclick="calcular()">Calcular</button>
+
+<p id="resultado"></p>
+
+<script>
+function calcular() {
+  var gastos = Number(document.getElementById("gastos").value);
+  var horasDia = Number(document.getElementById("horasDia").value);
+  var diasMes = Number(document.getElementById("diasMes").value);
+  var lucro = Number(document.getElementById("lucro").value);
+
+  var horasMes = horasDia * diasMes;
+  var total = gastos + lucro;
+  var valorHora = total / horasMes;
+
+  document.getElementById("resultado").innerHTML =
+    "👉 Seu valor mínimo é <strong>R$ " + valorHora.toFixed(2) + "</strong> por hora.";
+}
+</script>
+
+</body>
+</html>
